@@ -12,11 +12,14 @@
 # Schema reference: docs/src/content/docs/enterprise/policy-reference.md
 
 name: "Factory Local policy"
-version: "1.0.0"
-enforcement: warn
+version: "1.1.0"
+enforcement: warn            # Move to block after SARIF backlog is remediated
 dependencies:
+  # Keep this list narrow and explicit. Add only reviewed publishers/scopes.
   allow:
     - "factory-local/*"        # REPLACE: your GitHub org name
+    - "actions/*"              # Official GitHub Actions publisher scope
 mcp:
+  # Add providers only after security review and approval.
   allow:
     - "microsoft/*"
